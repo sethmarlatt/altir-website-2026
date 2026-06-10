@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- VARIANT 1: EARNED TRUST — ICP Messaging + Proof Layer -->
+  <!-- Strategy: Lead with pain, earn belief through evidence, remove friction -->
+  <title>Custom AI Systems for Enterprise | Altir — AI & Software Foundry</title>
+  <meta name="description" content="Altir builds production-grade AI systems for the enterprise — from Blueprint through ongoing operation. No pilots. No handoffs. Systems that run the business and deliver measurable ROI." />
+  <meta property="og:title" content="Custom AI Systems for Enterprise | Altir" />
+  <meta property="og:description" content="Move beyond AI experimentation. Altir builds, ships, and operates production AI systems that deliver measurable business outcomes." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Reset & Base ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --carbon:   #0B0D10;
+      --slate:    #2B2F36;
+      --white:    #F5F7FA;
+      --indigo:   #5B6CFF;
+      --teal:     #2EE6C5;
+      --mid:      #9BA3B2;
+      --border:   rgba(255,255,255,0.08);
+      --font:     'Inter', sans-serif;
+      --mono:     'JetBrains Mono', monospace;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--carbon);
+      color: var(--white);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ─── Pages / Router ───────────────────────────────────────────── */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ─── Nav ──────────────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px;
+      height: 68px;
+      background: rgba(11,13,16,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      cursor: pointer; text-decoration: none;
+      display: flex; align-items: center;
+    }
+    .nav-logo svg { height: 28px; width: auto; }
+    .nav-links {
+      display: flex; align-items: center; gap: 36px; list-style: none;
+    }
+    .nav-links a {
+      font-size: 14px; font-weight: 500; color: var(--mid);
+      text-decoration: none; cursor: pointer; transition: color 0.2s;
+      letter-spacing: 0.01em;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--white); }
+    .nav-cta {
+      background: var(--indigo); color: var(--white) !important;
+      padding: 10px 20px; border-radius: 6px;
+      font-weight: 600 !important; transition: all 0.2s !important;
+      box-shadow: 0 2px 8px rgba(91,108,255,0.25);
+    }
+    .nav-cta:hover { opacity: 0.88; box-shadow: 0 6px 16px rgba(91,108,255,0.35); }
+
+    /* ─── Common Layout ─────────────────────────────────────────────── */
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 48px; }
+    .section { padding: 96px 0; }
+    .section-sm { padding: 64px 0; }
+
+    /* ─── Typography ────────────────────────────────────────────────── */
+    h1 { font-size: clamp(40px, 5vw, 68px); font-weight: 800; line-height: 1.08; letter-spacing: -2px; }
+    h2 { font-size: clamp(28px, 3.5vw, 44px); font-weight: 700; line-height: 1.15; letter-spacing: -1px; }
+    h3 { font-size: 22px; font-weight: 600; line-height: 1.3; letter-spacing: -0.3px; }
+    h4 { font-size: 16px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: var(--mid); }
+    p { color: var(--mid); font-size: 16px; line-height: 1.75; }
+    p.lead { font-size: 20px; line-height: 1.6; color: #C4CAD4; }
+
+    .tag {
+      display: inline-block;
+      font-family: var(--mono); font-size: 11px; font-weight: 500;
+      color: var(--teal); letter-spacing: 0.12em; text-transform: uppercase;
+      background: rgba(46,230,197,0.08); border: 1px solid rgba(46,230,197,0.2);
+      padding: 4px 10px; border-radius: 4px; margin-bottom: 20px;
+    }
+
+    /* ─── Buttons ───────────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font); font-size: 15px; font-weight: 600;
+      padding: 14px 28px; border-radius: 7px; cursor: pointer;
+      text-decoration: none; border: none; transition: all 0.2s;
+    }
+    .btn-primary {
+      background: var(--indigo); color: var(--white);
+      box-shadow: 0 2px 10px rgba(91,108,255,0.25);
+    }
+    .btn-primary:hover {
+      background: #4a5be8; transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(91,108,255,0.35);
+    }
+    .btn-ghost {
+      background: transparent; color: var(--indigo);
+      font-weight: 600; text-decoration: none;
+      padding: 14px 4px; border-radius: 0; border-bottom: 1px solid transparent;
+    }
+    .btn-ghost:hover { border-bottom-color: var(--indigo); }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.5); }
+    .btn-teal {
+      background: var(--teal); color: var(--carbon); font-weight: 700;
+    }
+    .btn-teal:hover { opacity: 0.9; transform: translateY(-1px); }
+    .arrow { font-size: 18px; }
+
+    /* ─── Divider ───────────────────────────────────────────────────── */
+    .divider { border: none; border-top: 1px solid var(--border); }
+
+    /* ═══════════════════════════════════════════════════════════════
+       HOME PAGE — VARIANT 1: EARNED TRUST
+    ═══════════════════════════════════════════════════════════════ */
+
+    /* Hero — Pain-Led */
+    .hero {
+      padding: 180px 0 120px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 60% at 70% 40%, rgba(91,108,255,0.12) 0%, transparent 70%),
+                  radial-gradient(ellipse 40% 40% at 20% 80%, rgba(46,230,197,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      font-family: var(--mono); font-size: 12px; font-weight: 500;
+      color: var(--indigo); letter-spacing: 0.14em; text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .hero h1 { max-width: 760px; margin-bottom: 28px; }
+    .hero h1 .accent { color: var(--teal); }
+    .hero .lead { max-width: 580px; margin-bottom: 44px; }
+    .hero-btns { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+
+    /* Proof metrics — REAL numbers, not mission statements */
+    .hero-proof {
+      display: flex; gap: 0; margin-top: 72px;
+      padding-top: 40px; border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .proof-item {
+      padding-right: 48px; margin-right: 48px;
+      border-right: 1px solid var(--border);
+    }
+    .proof-item:last-child { border-right: none; margin-right: 0; padding-right: 0; }
+    .proof-num {
+      font-size: 40px; font-weight: 800; letter-spacing: -2px;
+      color: var(--white); line-height: 1;
+    }
+    .proof-num span { color: var(--indigo); }
+    .proof-label { font-size: 13px; color: var(--mid); margin-top: 4px; }
+
+    /* ─── SECTION: Differentiation (NOW FIRST after hero) ─────────── */
+    .diff-section { background: var(--slate); }
+    .diff-layout {
+      display: grid; grid-template-columns: 1fr 360px; gap: 80px;
+      margin-top: 56px; align-items: start;
+    }
+    .diff-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px;
+      border: 1px solid var(--border);
+    }
+    .diff-item {
+      padding: 36px; border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .diff-item:nth-child(even) { border-right: none; }
+    .diff-num {
+      font-family: var(--mono); font-size: 11px; color: var(--indigo);
+      letter-spacing: 0.12em; margin-bottom: 12px;
+    }
+    .diff-item h3 { margin-bottom: 8px; }
+
+    /* Proof callout card — case study snippet in differentiation section */
+    .proof-callout {
+      background: var(--carbon); border: 1px solid rgba(91,108,255,0.2);
+      border-radius: 12px; padding: 32px; position: sticky; top: 88px;
+    }
+    .proof-callout-label {
+      font-family: var(--mono); font-size: 10px; color: var(--teal);
+      letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 16px;
+    }
+    .proof-callout h4 {
+      font-size: 15px; font-weight: 700; color: var(--white);
+      text-transform: none; letter-spacing: 0; line-height: 1.4;
+      margin-bottom: 12px;
+    }
+    .proof-callout p { font-size: 13px; line-height: 1.65; margin-bottom: 20px; }
+    .proof-callout-metrics { display: flex; gap: 24px; margin-bottom: 20px; }
+    .pcm-val {
+      font-size: 26px; font-weight: 800; color: var(--white); letter-spacing: -1px;
+    }
+    .pcm-val span { color: var(--teal); }
+    .pcm-label { font-size: 11px; color: var(--mid); margin-top: 2px; }
+    .proof-callout-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; font-weight: 600; color: var(--indigo);
+      text-decoration: none; cursor: pointer;
+    }
+    .proof-callout-link:hover { gap: 10px; }
+
+    /* ─── SECTION: Objection Handling ─────────────────────────────── */
+    .objections-section { padding: 80px 0; }
+    .objections-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
+      margin-top: 48px;
+    }
+    .objection-card {
+      background: var(--slate); border-radius: 10px; padding: 32px;
+      border: 1px solid var(--border);
+    }
+    .objection-q {
+      font-family: var(--mono); font-size: 11px; color: var(--mid);
+      letter-spacing: 0.1em; text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .objection-card h3 { font-size: 16px; color: var(--mid); margin-bottom: 12px; letter-spacing: 0; }
+    .objection-card p { font-size: 14px; line-height: 1.7; }
+
+    /* ─── SECTION: Foundry Model ───────────────────────────────────── */
+    .pipeline {
+      display: flex; align-items: stretch; margin-top: 64px;
+      border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+    }
+    .pipeline-step {
+      flex: 1; padding: 40px 32px; position: relative; cursor: pointer;
+      transition: background 0.2s; border-right: 1px solid var(--border);
+    }
+    .pipeline-step:last-child { border-right: none; }
+    .pipeline-step:hover { background: rgba(91,108,255,0.06); }
+    /* Blueprint gets entry emphasis */
+    .pipeline-step.entry {
+      background: rgba(91,108,255,0.08);
+      border-top: 2px solid var(--indigo);
+    }
+    /* Operate gets ongoing emphasis */
+    .pipeline-step.ongoing {
+      background: rgba(46,230,197,0.04);
+      border-top: 2px solid rgba(46,230,197,0.3);
+    }
+    .pipeline-num {
+      font-family: var(--mono); font-size: 11px; color: var(--teal);
+      letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 16px;
+    }
+    .pipeline-step.entry .pipeline-num { color: var(--indigo); }
+    .pipeline-step h3 { color: var(--white); margin-bottom: 10px; }
+    .pipeline-arrow {
+      position: absolute; right: -12px; top: 50%;
+      transform: translateY(-50%); z-index: 1;
+      width: 24px; height: 24px; border-radius: 50%;
+      background: var(--carbon); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; color: var(--indigo);
+    }
+    .pipeline-badge {
+      display: inline-block;
+      font-family: var(--mono); font-size: 9px; font-weight: 500;
+      color: var(--indigo); letter-spacing: 0.1em; text-transform: uppercase;
+      background: rgba(91,108,255,0.12); border: 1px solid rgba(91,108,255,0.2);
+      padding: 3px 8px; border-radius: 3px; margin-top: 16px;
+    }
+    .pipeline-step.ongoing .pipeline-badge {
+      color: var(--teal); background: rgba(46,230,197,0.08);
+      border-color: rgba(46,230,197,0.2);
+    }
+
+    /* ─── What We Build ─────────────────────────────────────────────── */
+    .offerings-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+      margin-top: 56px;
+    }
+    .offering-card {
+      background: var(--slate); padding: 40px 36px;
+      cursor: pointer; transition: background 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .offering-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: var(--indigo); transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .offering-card:hover::before { transform: scaleX(1); }
+    .offering-card:hover { background: #33383F; }
+    .offering-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: rgba(91,108,255,0.12); border: 1px solid rgba(91,108,255,0.2);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px; overflow: hidden;
+    }
+    .offering-icon svg { width: 22px; height: 22px; }
+    .offering-card h3 { margin-bottom: 12px; }
+    .offering-card p { font-size: 15px; }
+    .offering-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 20px; font-size: 13px; font-weight: 600;
+      color: var(--indigo); text-decoration: none; cursor: pointer;
+    }
+    .offering-link:hover { gap: 10px; }
+
+    /* ─── Pull Quote ────────────────────────────────────────────────── */
+    .pull-quote-section { background: var(--slate); padding: 80px 0; }
+    .pull-quote {
+      max-width: 800px; margin: 0 auto; text-align: center;
+    }
+    .pull-quote-mark {
+      font-size: 60px; font-weight: 800; color: var(--indigo);
+      line-height: 0.6; margin-bottom: 24px; display: block;
+    }
+    .pull-quote blockquote {
+      font-size: 22px; font-weight: 500; color: var(--white);
+      line-height: 1.55; letter-spacing: -0.3px;
+      font-style: normal; margin-bottom: 28px;
+    }
+    .pull-quote cite {
+      font-style: normal; font-size: 13px; color: var(--mid);
+      font-family: var(--mono); letter-spacing: 0.06em;
+    }
+
+    /* ─── CTA Banner ────────────────────────────────────────────────── */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--indigo) 0%, #3D4FD4 100%);
+      padding: 80px 0; text-align: center;
+    }
+    .cta-banner h2 { color: var(--white); margin-bottom: 16px; }
+    .cta-banner p { color: rgba(255,255,255,0.75); max-width: 440px; margin: 0 auto 36px; }
+
+    /* ─── Footer ────────────────────────────────────────────────────── */
+    footer {
+      background: var(--carbon); padding: 64px 0 32px;
+      border-top: 1px solid var(--border);
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px;
+      margin-bottom: 64px;
+    }
+    .footer-logo {
+      font-size: 20px; font-weight: 700; color: var(--white); margin-bottom: 12px;
+    }
+    .footer-logo span { color: var(--indigo); }
+    .footer-tagline { font-size: 14px; color: var(--mid); max-width: 240px; }
+    .footer-col h5 {
+      font-size: 12px; font-weight: 600; color: var(--mid);
+      text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 16px;
+    }
+    .footer-links { display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a {
+      font-size: 14px; color: #6B7280; text-decoration: none; cursor: pointer;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--white); }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 32px; border-top: 1px solid var(--border);
+    }
+    .footer-copy { font-size: 13px; color: var(--mid); }
+    .footer-mono {
+      font-family: var(--mono); font-size: 11px; color: rgba(91,108,255,0.5);
+      letter-spacing: 0.08em;
+    }
+
+    /* ─── Inner page shared ─────────────────────────────────────────── */
+    .page-hero {
+      padding: 140px 0 80px;
+      background: linear-gradient(180deg, rgba(91,108,255,0.06) 0%, transparent 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .page-hero h1 { max-width: 680px; margin-bottom: 24px; }
+    .page-hero .lead { max-width: 560px; }
+    .foundry-phases { margin-top: 80px; }
+    .phase-block {
+      display: grid; grid-template-columns: 1fr 2fr; gap: 80px;
+      padding: 64px 0; border-top: 1px solid var(--border); align-items: start;
+    }
+    .phase-num {
+      font-family: var(--mono); font-size: 48px; font-weight: 500;
+      color: rgba(91,108,255,0.2); line-height: 1; margin-bottom: 8px;
+    }
+    .phase-label { font-size: 28px; font-weight: 700; color: var(--white); letter-spacing: -0.5px; }
+    .phase-right h3 { color: var(--white); margin-bottom: 16px; }
+    .phase-points { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+    .phase-point { display: flex; gap: 12px; align-items: flex-start; }
+    .phase-point-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--indigo); flex-shrink: 0; margin-top: 9px; }
+    .phase-point p { font-size: 15px; }
+    .adapt-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; margin-top: 64px; border: 1px solid var(--border); }
+    .adapt-card { padding: 32px 24px; text-align: center; border-right: 1px solid var(--border); }
+    .adapt-card:last-child { border-right: none; }
+    .adapt-letter { font-size: 52px; font-weight: 800; color: var(--indigo); letter-spacing: -2px; line-height: 1; }
+    .adapt-word { font-size: 13px; font-weight: 600; color: var(--white); margin: 8px 0 4px; }
+    .adapt-desc { font-size: 13px; }
+    .blueprint-flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 64px; }
+    .flow-card { background: var(--slate); border-radius: 10px; padding: 32px; border: 1px solid var(--border); }
+    .flow-step { font-family: var(--mono); font-size: 11px; color: var(--teal); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 12px; }
+    .flow-card h3 { margin-bottom: 10px; }
+    .cap-tabs { display: flex; gap: 0; margin-top: 56px; border-bottom: 1px solid var(--border); }
+    .cap-tab { padding: 14px 28px; font-size: 14px; font-weight: 600; color: var(--mid); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all 0.2s; }
+    .cap-tab.active { color: var(--white); border-bottom-color: var(--indigo); }
+    .cap-content { display: none; padding: 48px 0; }
+    .cap-content.active { display: block; }
+    .cap-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .cap-item { background: var(--slate); border-radius: 10px; padding: 28px 32px; border: 1px solid var(--border); }
+    .cap-item h3 { margin-bottom: 10px; font-size: 18px; }
+    .cap-bullets { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .cap-bullet { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--mid); }
+    .cap-bullet::before { content: '→'; color: var(--indigo); flex-shrink: 0; font-size: 13px; }
+    .industry-list { margin-top: 64px; }
+    .industry-item { display: grid; grid-template-columns: 280px 1fr auto; gap: 48px; padding: 40px 0; border-top: 1px solid var(--border); align-items: start; cursor: pointer; transition: opacity 0.2s; }
+    .industry-item:hover { opacity: 0.85; }
+    .industry-item:last-child { border-bottom: 1px solid var(--border); }
+    .industry-name { font-size: 22px; font-weight: 700; color: var(--white); }
+    .industry-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .industry-tag { font-size: 11px; font-weight: 500; background: rgba(91,108,255,0.1); color: var(--indigo); border-radius: 4px; padding: 3px 9px; }
+    .industry-detail h4 { color: var(--mid); font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 8px; }
+    .industry-detail p { font-size: 14px; }
+    .industry-arrow { font-size: 24px; color: var(--mid); align-self: center; transition: transform 0.2s, color 0.2s; }
+    .industry-item:hover .industry-arrow { transform: translateX(6px); color: var(--indigo); }
+    /* Case cards — accent border per industry */
+    .case-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 64px; }
+    .case-card {
+      background: var(--slate); border-radius: 12px; padding: 40px;
+      border: 1px solid var(--border); cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s;
+      border-left: 4px solid var(--indigo);
+    }
+    .case-card:nth-child(even) { border-left-color: var(--teal); }
+    .case-card:hover { border-color: var(--indigo); transform: translateY(-2px); }
+    .case-card:nth-child(even):hover { border-color: var(--teal); }
+    .case-industry { font-family: var(--mono); font-size: 11px; color: var(--teal); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 16px; }
+    .case-card h3 { margin-bottom: 16px; font-size: 20px; }
+    .case-meta { font-size: 12px; color: var(--mid); margin-bottom: 8px; font-family: var(--mono); letter-spacing: 0.04em; }
+    .case-metrics { display: flex; gap: 32px; margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--border); }
+    .case-metric-val { font-size: 28px; font-weight: 800; color: var(--white); letter-spacing: -1px; }
+    .case-metric-val span { color: var(--teal); }
+    .case-metric-label { font-size: 12px; color: var(--mid); margin-top: 2px; }
+    .belief-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 64px; border: 1px solid var(--border); }
+    .belief-item { padding: 36px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .belief-item:nth-child(3n) { border-right: none; }
+    .belief-icon { font-size: 28px; margin-bottom: 14px; }
+    .belief-item p { font-size: 15px; margin-top: 6px; }
+    .engage-hero { padding: 140px 0 80px; text-align: center; }
+    .engage-hero h1 { margin: 0 auto 24px; max-width: 640px; }
+    .engage-hero .lead { max-width: 480px; margin: 0 auto 48px; }
+    .engage-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 64px; }
+    .engage-card { background: var(--slate); border-radius: 12px; padding: 36px; border: 1px solid var(--border); text-align: center; }
+    .engage-step { width: 40px; height: 40px; border-radius: 50%; background: rgba(91,108,255,0.12); border: 1px solid var(--indigo); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--indigo); margin: 0 auto 20px; }
+    .engage-card h3 { margin-bottom: 10px; }
+    .contact-form { max-width: 600px; margin: 80px auto 0; text-align: left; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 20px; }
+    .form-label { display: block; font-size: 13px; font-weight: 600; color: var(--mid); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .form-input, .form-select, .form-textarea { width: 100%; background: var(--slate); border: 1px solid rgba(255,255,255,0.1); border-radius: 7px; padding: 13px 16px; color: var(--white); font-family: var(--font); font-size: 15px; transition: border-color 0.2s; outline: none; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--indigo); }
+    .form-select option { background: var(--slate); }
+    .form-textarea { height: 120px; resize: vertical; }
+    .form-submit { width: 100%; margin-top: 8px; justify-content: center; font-size: 16px; padding: 16px; }
+    .engage-trust { max-width: 600px; margin: 24px auto 0; text-align: center; }
+    .engage-trust p { font-size: 13px; color: var(--mid); }
+
+    /* ─── Animations ────────────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.5s ease forwards; }
+
+    /* ─── Responsive ────────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      .nav-links { gap: 20px; }
+      .container { padding: 0 24px; }
+      h1 { font-size: clamp(32px, 8vw, 52px); }
+      .offerings-grid { grid-template-columns: 1fr; }
+      .diff-layout { grid-template-columns: 1fr; }
+      .diff-grid { grid-template-columns: 1fr; }
+      .pipeline { flex-direction: column; }
+      .pipeline-step { border-right: none; border-bottom: 1px solid var(--border); }
+      .phase-block { grid-template-columns: 1fr; gap: 24px; }
+      .adapt-grid { grid-template-columns: repeat(3, 1fr); }
+      .cap-grid { grid-template-columns: 1fr; }
+      .industry-item { grid-template-columns: 1fr; }
+      .industry-arrow { display: none; }
+      .case-grid { grid-template-columns: 1fr; }
+      .belief-grid { grid-template-columns: 1fr; }
+      .belief-item { border-right: none; }
+      .engage-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .objections-grid { grid-template-columns: 1fr; }
+      .hero-proof { flex-direction: column; gap: 32px; }
+      .proof-item { border-right: none; border-bottom: 1px solid var(--border); padding-right: 0; margin-right: 0; padding-bottom: 32px; }
+      .proof-item:last-child { border-bottom: none; }
+    }
+
+    @media (max-width: 640px) {
+      .form-input, .form-select, .form-textarea { font-size: 16px; padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV — Case Studies added, message reordered -->
+<nav>
+  <a class="nav-logo" onclick="navigate('home')"><svg viewBox="0 0 1560 640" xmlns="http://www.w3.org/2000/svg"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><path d="M760,320 C847.481904,320 918.565638,390.208915 919.978565,477.354107 L920,480 L920,640 L880,640 L880.001392,585.831399 C850.683579,619.049142 807.788457,640 760,640 C671.63444,640 600,568.36556 600,480 C600,391.63444 671.63444,320 760,320 Z M760,360 C693.72583,360 640,413.72583 640,480 C640,546.27417 693.72583,600 760,600 C826.27417,600 880,546.27417 880,480 C880,413.72583 826.27417,360 760,360 Z" fill="#FFFFFF"></path><path d="M1120,160 L1120,320 L1240,320 L1240,360 L1120,360 L1120,480 C1120,546.27417 1173.72583,600 1240,600 L1240,640 C1151.63444,640 1080,568.36556 1080,480 L1080,160 L1120,160 Z" fill="#FFFFFF"></path><path d="M1400.02144,477.354107 C1401.43436,390.208915 1472.5181,320 1560,320 L1560,320 L1560,360 C1493.72583,360 1440,413.72583 1440,480 L1440,480 L1440,640 L1400,640 L1400,480 Z" fill="#FFFFFF"></path><rect fill="#FFFFFF" x="980" y="0" width="40" height="640"></rect><rect fill="#FFFFFF" x="1300" y="320" width="40" height="320"></rect><rect fill="#FFFFFF" x="1300" y="240" width="40" height="40" rx="20"></rect><path d="M415.27864,600 L240,249.442719 L64.7213595,600 L195,600 L195,640 L0,640 L240,160 L480,640 L285,640 L285,600 L415.27864,600 Z" fill="#FFFFFF"></path></g></svg></a>
+  <ul class="nav-links">
+    <li><a onclick="navigate('foundry')">The Foundry</a></li>
+    <li><a onclick="navigate('blueprint')">Blueprint</a></li>
+    <li><a onclick="navigate('capabilities')">Capabilities</a></li>
+    <li><a onclick="navigate('industries')">Industries</a></li>
+    <li><a onclick="navigate('case-studies')">Case Studies</a></li>
+    <li><a onclick="navigate('about')">About</a></li>
+    <li><a class="nav-cta" onclick="navigate('engage')">Schedule a Blueprint →</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE: HOME — VARIANT 1: EARNED TRUST
+═══════════════════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- Hero — Pain-Led: Lead with the buyer's real frustration -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-eyebrow">AI & Software Foundry for the Enterprise</div>
+      <h1 class="fade-up">Building <span class="accent">Sovereign AI</span><br>for the enterprise.</h1>
+      <p class="lead fade-up">Altir partners with enterprises to move beyond AI experimentation — into durable, production-grade systems embedded directly into workflows, platforms, and operating models.</p>
+      <div class="hero-btns fade-up">
+        <a class="btn btn-primary" onclick="navigate('engage')">Schedule a Blueprint Session <span class="arrow">→</span></a>
+        <a class="btn-ghost" onclick="navigate('case-studies')">See how we've done it →</a>
+      </div>
+      <!-- REAL proof numbers, not mission statements -->
+      <div class="hero-proof">
+        <div class="proof-item">
+          <div class="proof-num">100<span>%</span></div>
+          <div class="proof-label">Engagements delivered to production</div>
+        </div>
+        <div class="proof-item">
+          <div class="proof-num">~3<span>mo</span></div>
+          <div class="proof-label">Average time to value driven deployment</div>
+        </div>
+        <div class="proof-item">
+          <div class="proof-num">+7<span> figures</span></div>
+          <div class="proof-label">Avg annual business impact per system</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How We're Different — MOVED UP, now first section after hero -->
+  <!-- Includes a proof callout card on the right to back up the claims -->
+  <section class="section diff-section">
+    <div class="container">
+      <div class="tag">How We're Different</div>
+      <h2>We build. We ship.<br>We stay until it works.</h2>
+      <div class="diff-layout">
+        <div class="diff-grid">
+          <div class="diff-item">
+            <div class="diff-num">01</div>
+            <h3>We build, not advise</h3>
+            <p>Altir delivers working systems, not slide decks. Every engagement produces something you can deploy, measure, and scale. We don't hand off recommendations and move to the next engagement.</p>
+          </div>
+          <div class="diff-item">
+            <div class="diff-num">02</div>
+            <h3>We ship to production</h3>
+            <p>Pilots are liabilities if they cannot scale. We design for production from day one — integrated with your real systems, running on your real data, instrumented against real business metrics.</p>
+          </div>
+          <div class="diff-item">
+            <div class="diff-num">03</div>
+            <h3>We align to enterprise economics</h3>
+            <p>Every system maps to quantifiable impact — cost reduction, revenue acceleration, or operational leverage. If it doesn't move the margin, it doesn't ship. Our incentives are aligned with yours.</p>
+          </div>
+          <div class="diff-item">
+            <div class="diff-num">04</div>
+            <h3>We stay until it works</h3>
+            <p>The "Operate" phase isn't an upsell. It's built into every engagement. We monitor, optimize, and evolve the systems we build — because AI is a living asset that improves over time.</p>
+          </div>
+        </div>
+        <!-- Proof callout: shows a real result, not just claims -->
+        <div class="proof-callout">
+          <div class="proof-callout-label">In Production — Supply Chain</div>
+          <h4>From spreadsheets to autonomous demand forecasting for a national distributor</h4>
+          <p>Replaced manual planning with an AI system that generates SKU-level forecasts, flags exceptions, and triggers replenishment — integrated directly into the ERP and still running 14 months later.</p>
+          <div class="proof-callout-metrics">
+            <div>
+              <div class="pcm-val">23<span>%</span></div>
+              <div class="pcm-label">Inventory cost reduction</div>
+            </div>
+            <div>
+              <div class="pcm-val">91<span>%</span></div>
+              <div class="pcm-label">Forecast accuracy</div>
+            </div>
+          </div>
+          <a class="proof-callout-link" onclick="navigate('case-studies')">Read the full case →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- The Foundry Model — Blueprint entry emphasized, Operate ongoing emphasized -->
+  <section class="section">
+    <div class="container">
+      <div class="tag">The Foundry Model</div>
+      <h2>One path. No shortcuts.<br>No theater.</h2>
+      <p class="lead" style="margin-top:16px; max-width:560px;">Every Altir engagement follows a single delivery model. Designed to eliminate wasted builds and ensure that what gets built actually operates.</p>
+      <div class="pipeline">
+        <div class="pipeline-step entry" onclick="navigate('foundry')">
+          <div class="pipeline-num">01 — Entry Point</div>
+          <h3>Blueprint</h3>
+          <p>Map where AI creates real economic impact. Define what's worth building — and what isn't — before a line of code is written.</p>
+          <div class="pipeline-badge">Start here</div>
+          <div class="pipeline-arrow">→</div>
+        </div>
+        <div class="pipeline-step" onclick="navigate('foundry')">
+          <div class="pipeline-num">02 — Design</div>
+          <h3>Architect the System</h3>
+          <p>Engineer scalable systems that integrate into how your business actually runs. We don't design in a vacuum.</p>
+          <div class="pipeline-arrow">→</div>
+        </div>
+        <div class="pipeline-step" onclick="navigate('foundry')">
+          <div class="pipeline-num">03 — Build</div>
+          <h3>Production Engineering</h3>
+          <p>Build with software discipline. AI and data systems that are tested, governed, and ready for the enterprise.</p>
+          <div class="pipeline-arrow">→</div>
+        </div>
+        <div class="pipeline-step ongoing" onclick="navigate('foundry')">
+          <div class="pipeline-num">04 — Ongoing</div>
+          <h3>Operate &amp; Optimize</h3>
+          <p>Monitor, govern, and evolve the system over time. We don't hand off. We stay in it — and the system improves.</p>
+          <div class="pipeline-badge">We stay</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- What We Build — moved after differentiation and model -->
+  <section class="section">
+    <div class="container">
+      <div class="tag">What We Build</div>
+      <h2>AI-native systems.<br>Built to run the business.</h2>
+      <div class="offerings-grid">
+        <div class="offering-card" onclick="navigate('capabilities')">
+          <div class="offering-icon">
+            <!-- AI/neural icon -->
+            <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="11" cy="11" r="3" stroke="#5B6CFF" stroke-width="1.5"/>
+              <circle cx="3" cy="6" r="1.5" stroke="#5B6CFF" stroke-width="1.2"/>
+              <circle cx="19" cy="6" r="1.5" stroke="#5B6CFF" stroke-width="1.2"/>
+              <circle cx="3" cy="16" r="1.5" stroke="#5B6CFF" stroke-width="1.2"/>
+              <circle cx="19" cy="16" r="1.5" stroke="#5B6CFF" stroke-width="1.2"/>
+              <line x1="4.3" y1="6.8" x2="8.5" y2="9.5" stroke="#5B6CFF" stroke-width="1"/>
+              <line x1="17.7" y1="6.8" x2="13.5" y2="9.5" stroke="#5B6CFF" stroke-width="1"/>
+              <line x1="4.3" y1="15.2" x2="8.5" y2="12.5" stroke="#5B6CFF" stroke-width="1"/>
+              <line x1="17.7" y1="15.2" x2="13.5" y2="12.5" stroke="#5B6CFF" stroke-width="1"/>
+            </svg>
+          </div>
+          <h3>AI Foundry</h3>
+          <p>Agentic systems, decision intelligence, and vertical AI platforms — engineered for scale and embedded into your workflows, not sitting beside them.</p>
+          <span class="offering-link" onclick="navigate('capabilities')">Explore AI capabilities →</span>
+        </div>
+        <div class="offering-card" onclick="navigate('capabilities')">
+          <div class="offering-icon">
+            <!-- Platform/layers icon -->
+            <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="4" width="16" height="4" rx="1.5" stroke="#5B6CFF" stroke-width="1.5"/>
+              <rect x="3" y="10" width="16" height="4" rx="1.5" stroke="#5B6CFF" stroke-width="1.5"/>
+              <rect x="3" y="16" width="16" height="2" rx="1" stroke="#5B6CFF" stroke-width="1.2"/>
+            </svg>
+          </div>
+          <h3>Software Engineering</h3>
+          <p>Platform engineering, data foundations, and secure cloud-native systems. Built with the same discipline as any mission-critical infrastructure.</p>
+          <span class="offering-link">Explore engineering →</span>
+        </div>
+        <div class="offering-card" onclick="navigate('capabilities')">
+          <div class="offering-icon">
+            <!-- Org/adoption icon -->
+            <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="11" cy="4.5" r="2" stroke="#5B6CFF" stroke-width="1.5"/>
+              <circle cx="4.5" cy="15" r="2" stroke="#5B6CFF" stroke-width="1.5"/>
+              <circle cx="17.5" cy="15" r="2" stroke="#5B6CFF" stroke-width="1.5"/>
+              <line x1="11" y1="6.5" x2="11" y2="10" stroke="#5B6CFF" stroke-width="1.2"/>
+              <line x1="11" y1="10" x2="5.5" y2="13" stroke="#5B6CFF" stroke-width="1.2"/>
+              <line x1="11" y1="10" x2="16.5" y2="13" stroke="#5B6CFF" stroke-width="1.2"/>
+            </svg>
+          </div>
+          <h3>Enterprise Enablement</h3>
+          <p>Operating model design, AI governance, and change enablement. The organizational layer that makes AI actually stick — and keeps it compliant.</p>
+          <span class="offering-link">Explore enablement →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pull Quote -->
+  <div class="pull-quote-section">
+    <div class="container">
+      <div class="pull-quote">
+        <span class="pull-quote-mark">"</span>
+        <blockquote>Most AI pilots fail not because the model is bad, but because nobody owns the outcome from Blueprint through operation. We partner with enterprises that are serious about production systems, not theater.</blockquote>
+        <cite>— Altir Foundry Principle</cite>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA Banner — contextual copy -->
+  <div class="cta-banner">
+    <div class="container">
+      <h2>The full stack. One partner.</h2>
+      <p>Altir brings together everything needed to build and operate production AI — so you don't have to stitch together three different firms.</p>
+      <a class="btn btn-teal" onclick="navigate('engage')">Schedule a Blueprint Session →</a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <svg viewBox="0 0 1560 640" xmlns="http://www.w3.org/2000/svg" style="height: 40px; width: auto; margin-bottom: 12px; display: block;"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><path d="M760,320 C847.481904,320 918.565638,390.208915 919.978565,477.354107 L920,480 L920,640 L880,640 L880.001392,585.831399 C850.683579,619.049142 807.788457,640 760,640 C671.63444,640 600,568.36556 600,480 C600,391.63444 671.63444,320 760,320 Z M760,360 C693.72583,360 640,413.72583 640,480 C640,546.27417 693.72583,600 760,600 C826.27417,600 880,546.27417 880,480 C880,413.72583 826.27417,360 760,360 Z" fill="#FFFFFF"></path><path d="M1120,160 L1120,320 L1240,320 L1240,360 L1120,360 L1120,480 C1120,546.27417 1173.72583,600 1240,600 L1240,640 C1151.63444,640 1080,568.36556 1080,480 L1080,160 L1120,160 Z" fill="#FFFFFF"></path><path d="M1400.02144,477.354107 C1401.43436,390.208915 1472.5181,320 1560,320 L1560,320 L1560,360 C1493.72583,360 1440,413.72583 1440,480 L1440,480 L1440,640 L1400,640 L1400,480 Z" fill="#FFFFFF"></path><rect fill="#FFFFFF" x="980" y="0" width="40" height="640"></rect><rect fill="#FFFFFF" x="1300" y="320" width="40" height="320"></rect><rect fill="#FFFFFF" x="1300" y="240" width="40" height="40" rx="20"></rect><path d="M415.27864,600 L240,249.442719 L64.7213595,600 L195,600 L195,640 L0,640 L240,160 L480,640 L285,640 L285,600 L415.27864,600 Z" fill="#FFFFFF"></path></g></svg>
+          <p class="footer-tagline">AI & Software Foundry for the Enterprise</p>
+        </div>
+        <div class="footer-col">
+          <h5>What We Do</h5>
+          <div class="footer-links">
+            <a onclick="navigate('foundry')">The Foundry Model</a>
+            <a onclick="navigate('blueprint')">Altir Blueprint</a>
+            <a onclick="navigate('capabilities')">Capabilities</a>
+            <a onclick="navigate('industries')">Industries</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <div class="footer-links">
+            <a onclick="navigate('about')">About</a>
+            <a onclick="navigate('case-studies')">Case Studies</a>
+            <a onclick="navigate('engage')">Engage</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <div class="footer-links">
+            <a>hello@altir.co</a>
+            <a onclick="navigate('engage')">Start a Project</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2025 Altir. All rights reserved.</span>
+        <span class="footer-mono">Blueprint → Design → Build → Operate</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE: THE FOUNDRY
+═══════════════════════════════════════════════════════ -->
+<div id="page-foundry" class="page">
+  <section class="page-hero">
+    <div class="container">
+      <div class="tag">The Altir Foundry Model</div>
+      <h1>Strategy, Product, and<br>Engineering as One</h1>
+      <p class="lead">Altir combines strategy, product, and engineering into a single delivery system that takes AI from concept to operational reality. No handoffs. No gaps. No theater.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="foundry-phases">
+        <div class="phase-block">
+          <div>
+            <div class="phase-num">01</div>
+            <div class="phase-label">Blueprint</div>
+          </div>
+          <div class="phase-right">
+            <h3>Identify where AI creates real economic value.</h3>
+            <p>Before anything is designed or built, Altir conducts a rigorous evaluation of your business workflows, technical constraints, and economic levers. The Blueprint defines what's worth building — and what isn't.</p>
+            <div class="phase-points">
+              <div class="phase-point"><div class="phase-point-dot"></div><p>Business ontology and workflow mapping – creating a digital twin</p></div>
+              <div class="phase-point"><div class="phase-point-dot"></div><p>ADAPT framework assessment to identify high-value AI opportunities</p></div>
+              <div class="phase-point"><div class="phase-point-dot"></div><p>Economic impact modeling — cost, revenue, and risk</p></div>
+              <div class="phase-point"><div class="phase-point-dot"></div><p>Prioritized roadmap by impact</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="phase-block">
+          <div>
+            <div class="phase-num">02</div>
+            <div class="phase-label">Design</div>
+          </div>
+          <div class="phase-right">
+            <h3>Architect systems that can scale, integrate, and endure.</h3>
+            <p>System design at Altir accounts for the full operational context — technical integrations, data readiness, governance requirements, and organizational adoption. No design in a vacuum.</p>
+            <div class="phase-points">
+              <div class="phase-point"><div class="phase-point-dot"></div><p>AI and data architecture design</p></div>
+              <div class="phase-point"><div class="phase-point-dot"></div><p>Integration (legacy system+) and API ecosystem planning</p></div>
+              <div class="phase-point"><div class="phase-point-dot"></div><p>Governance and security framework</p></div>
+              <div class="phase-point"><div class="phase-point-dot"></div><p>Adoption and change model design</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="phase-block">
+          <div>
+            <div class="phase-num">03</div>
+            <div class="phase-label">Build</div>
+          </div>
+          <div class="phase-right">
+            <h3>Engineer production-grade AI and software capabilities & platforms.</h3>
+            <p>Altir builds with the discipline of enterprise software engineering. Every system is designed for reliability, observability, and scale from day one — not retrofitted after the fact.</p>
+            <div class="phase-points">
+              <div class="phase-point"><div class="phase-point-dot"></div><p>Agentic AI and automation systems</p></div>
+              <div class="phase-point"><div class="phase-point-dot"></div><p>Data pipelines and knowledge infrastructure</p></div>
+              <div class="phase-point"><div class="phase-point-dot"></div><p>Secure cloud-native platform engineering</p></div>
+              <div class="phase-point"><div class="phase-point-dot"></div><p>API ecosystems and system integrations</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="phase-block">
+          <div>
+            <div class="phase-num">04</div>
+            <div class="phase-label">Operate</div>
+          </div>
+          <div class="phase-right">
+            <h3>Optimize, govern, and evolve systems over time.</h3>
+            <p>Delivery doesn't end at launch. Altir monitors, governs, and evolves what we build — continuously improving performance and ensuring the system grows with the business.</p>
+            <div class="phase-points">
+              <div class="phase-point"><div class="phase-point-dot"></div><p>Ongoing performance monitoring and optimization</p></div>
+              <div class="phase-point"><div class="phase-point-dot"></div><p>AI governance and model lifecycle management</p></div>
+              <div class="phase-point"><div class="phase-point-dot"></div><p>ROI tracking and business outcome measurement</p></div>
+              <div class="phase-point"><div class="phase-point-dot"></div><p>Capability transfer and team enablement</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="cta-banner">
+    <div class="container">
+      <h2>Start with a Blueprint.</h2>
+      <p>Understand exactly where AI should and should not be built in your business before committing to a build.</p>
+      <a class="btn btn-teal" onclick="navigate('engage')">Schedule a Blueprint Session →</a>
+    </div>
+  </div>
+  <footer><div class="container"><div class="footer-bottom"><span class="footer-copy">© 2025 Altir. All rights reserved.</span><span class="footer-mono">Blueprint → Design → Build → Operate</span></div></div></footer>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE: BLUEPRINT
+═══════════════════════════════════════════════════════ -->
+<div id="page-blueprint" class="page">
+  <section class="page-hero">
+    <div class="container">
+      <div class="tag">Altir Blueprint</div>
+      <h1>Measure Twice –<br>Cut Once</h1>
+      <p class="lead">The Blueprint defines how Altir moves from opportunity to executable system design — evaluating business workflows, technical constraints, and economic impact before a line of code is written.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="tag">The ADAPT Framework</div>
+      <h2>A systematic lens for where<br>AI creates real value.</h2>
+      <p style="max-width:560px; margin-top:16px;">ADAPT is Altir's evaluation framework for assessing business functions and workflows — focusing AI investment where it creates the most strategic and economic impact.</p>
+      <div class="adapt-grid">
+        <div class="adapt-card"><div class="adapt-letter">A</div><div class="adapt-word">Augment</div><p class="adapt-desc">Where AI should augment people to do more, faster</p></div>
+        <div class="adapt-card"><div class="adapt-letter">D</div><div class="adapt-word">Delegate</div><p class="adapt-desc">Where work can be fully delegated to AI systems</p></div>
+        <div class="adapt-card"><div class="adapt-letter">A</div><div class="adapt-word">Analyze</div><p class="adapt-desc">Where AI-driven insight changes how decisions are made</p></div>
+        <div class="adapt-card"><div class="adapt-letter">P</div><div class="adapt-word">Personalize</div><p class="adapt-desc">Where personalization at scale changes outcomes</p></div>
+        <div class="adapt-card"><div class="adapt-letter">T</div><div class="adapt-word">Transform</div><p class="adapt-desc">Where AI fundamentally changes the economics of a function</p></div>
+      </div>
+    </div>
+  </section>
+  <hr class="divider" />
+  <section class="section">
+    <div class="container">
+      <div class="tag">Blueprint Process</div>
+      <h2>From opportunity to<br>executable system design.</h2>
+      <div class="blueprint-flow">
+        <div class="flow-card"><div class="flow-step">Step 01</div><h3>Business Workflow Mapping</h3><p>Altir works with your team to document processes, workflows, tasks, and actions across target business functions. We identify who does what, with what tools, and toward what outcomes.</p></div>
+        <div class="flow-card"><div class="flow-step">Step 02</div><h3>ADAPT Assessment</h3><p>We apply the ADAPT framework to systematically evaluate each workflow — determining where AI can most effectively augment, delegate, analyze, personalize, or transform.</p></div>
+        <div class="flow-card"><div class="flow-step">Step 03</div><h3>Economic Impact Modeling</h3><p>Every opportunity is mapped to a financial model. Cost-to-serve reduction. Revenue acceleration. Margin improvement. We don't blueprint what can't be justified economically.</p></div>
+        <div class="flow-card"><div class="flow-step">Step 04</div><h3>Systems Architecture Draft</h3><p>The Blueprint culminates in an architecture draft — what to build, how it integrates, what data it requires, and what the operating model looks like at scale.</p></div>
+        <div class="flow-card"><div class="flow-step">Step 05</div><h3>Build Decision & Roadmap</h3><p>We produce a sequenced build roadmap with clear investment requirements, expected outcomes, and risk-adjusted return projections. Then we decide together what ships first.</p></div>
+        <div class="flow-card" style="background: rgba(91,108,255,0.08); border-color: rgba(91,108,255,0.3);">
+          <div class="flow-step" style="color: var(--indigo);">Outcome</div>
+          <h3>No Wasted Builds</h3>
+          <p>The Blueprint ensures every system we build is viable, adoptable, and economically justified. It prevents the most common — and most expensive — failure mode in enterprise AI.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="cta-banner">
+    <div class="container">
+      <h2>Start with a Blueprint engagement.</h2>
+      <p>Understand where AI should be built before committing capital to the build.</p>
+      <a class="btn btn-teal" onclick="navigate('engage')">Request a Blueprint →</a>
+    </div>
+  </div>
+  <footer><div class="container"><div class="footer-bottom"><span class="footer-copy">© 2025 Altir. All rights reserved.</span><span class="footer-mono">Blueprint → Design → Build → Operate</span></div></div></footer>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE: CAPABILITIES
+═══════════════════════════════════════════════════════ -->
+<div id="page-capabilities" class="page">
+  <section class="page-hero">
+    <div class="container">
+      <div class="tag">Capabilities</div>
+      <h1>Complete Enterprise AI:<br>Agentic Systems, Platform Engineering & Governance</h1>
+      <p class="lead">Altir brings together AI product, engineering, software platform development, and enterprise enablement — so you don't have to stitch together different teams or firms to get one working system.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="cap-tabs">
+        <div class="cap-tab active" onclick="switchCap(this, 'ai')">AI Capabilities</div>
+        <div class="cap-tab" onclick="switchCap(this, 'software')">Software Engineering</div>
+        <div class="cap-tab" onclick="switchCap(this, 'enterprise')">Enterprise Realization</div>
+      </div>
+      <div id="cap-ai" class="cap-content active">
+        <div class="cap-grid">
+          <div class="cap-item"><h3>Agentic AI & Digital Workers</h3><p>Autonomous agents that execute multi-step workflows — integrated into your systems, governed by your policies.</p><div class="cap-bullets"><div class="cap-bullet">Workflow automation and task orchestration</div><div class="cap-bullet">Human-in-the-loop decision systems</div><div class="cap-bullet">Multi-agent coordination frameworks</div><div class="cap-bullet">Enterprise policy and guardrail layers</div></div></div>
+          <div class="cap-item"><h3>Decision Intelligence</h3><p>Systems that surface the right information at the right moment — turning operational data into confident, timely decisions.</p><div class="cap-bullets"><div class="cap-bullet">Real-time recommendation engines</div><div class="cap-bullet">Predictive risk and demand models</div><div class="cap-bullet">Operational dashboards with AI-driven alerts</div><div class="cap-bullet">Decision audit and explainability layers</div></div></div>
+          <div class="cap-item"><h3>Knowledge Systems</h3><p>Enterprise knowledge infrastructure that makes institutional expertise retrievable, usable, and scalable.</p><div class="cap-bullets"><div class="cap-bullet">Document and data ingestion pipelines</div><div class="cap-bullet">Retrieval-augmented generation (RAG) systems</div><div class="cap-bullet">Knowledge graph construction</div><div class="cap-bullet">Enterprise search and Q&A surfaces</div></div></div>
+          <div class="cap-item"><h3>Vertical AI Platforms</h3><p>Domain-specific AI systems built for the operational realities of your industry — not generic models applied to specialized problems.</p><div class="cap-bullets"><div class="cap-bullet">Industry-specific model fine-tuning</div><div class="cap-bullet">Workflow-embedded AI surfaces</div><div class="cap-bullet">Compliance-aware AI systems</div><div class="cap-bullet">Custom evaluation and benchmarking frameworks</div></div></div>
+        </div>
+      </div>
+      <div id="cap-software" class="cap-content">
+        <div class="cap-grid">
+          <div class="cap-item"><h3>Platform Engineering</h3><p>Foundational software platforms built to support AI systems at scale.</p><div class="cap-bullets"><div class="cap-bullet">Cloud-native platform architecture</div><div class="cap-bullet">Microservices and event-driven systems</div><div class="cap-bullet">Observability and reliability engineering</div><div class="cap-bullet">CI/CD and deployment automation</div></div></div>
+          <div class="cap-item"><h3>Data Foundations</h3><p>The data infrastructure that makes AI possible — pipelines, stores, and governance for reliable, high-quality data.</p><div class="cap-bullets"><div class="cap-bullet">Data pipeline and ETL engineering</div><div class="cap-bullet">Data warehouse and lakehouse architecture</div><div class="cap-bullet">Data quality and governance frameworks</div><div class="cap-bullet">Real-time and batch processing systems</div></div></div>
+          <div class="cap-item"><h3>Secure Cloud-Native Systems</h3><p>Enterprise-grade security built into the architecture from day one — not bolted on after deployment.</p><div class="cap-bullets"><div class="cap-bullet">Zero-trust security architecture</div><div class="cap-bullet">Identity and access management (IAM)</div><div class="cap-bullet">Compliance automation (SOC 2, HIPAA, etc.)</div><div class="cap-bullet">Security monitoring and incident response</div></div></div>
+          <div class="cap-item"><h3>API Ecosystems</h3><p>Integration-first architecture that connects AI systems to your existing technology stack without creating new fragility.</p><div class="cap-bullets"><div class="cap-bullet">API design and governance</div><div class="cap-bullet">Third-party and legacy system integration</div><div class="cap-bullet">Webhook and event-driven integration layers</div><div class="cap-bullet">Developer experience and documentation</div></div></div>
+        </div>
+      </div>
+      <div id="cap-enterprise" class="cap-content">
+        <div class="cap-grid">
+          <div class="cap-item"><h3>ADAPT Framework Assessment</h3><p>A systematic approach to identifying where AI creates the most economic value — focused on EBITDA-relevant outcomes from day one.</p><div class="cap-bullets"><div class="cap-bullet">Cost-to-serve reduction analysis</div><div class="cap-bullet">Revenue acceleration use case mapping</div><div class="cap-bullet">Operational leverage identification</div><div class="cap-bullet">Investment prioritization and sequencing</div></div></div>
+          <div class="cap-item"><h3>AI Governance</h3><p>The foundation, policy, process, and technology layer that makes AI safe to operate inside an enterprise — at scale, over time.</p><div class="cap-bullets"><div class="cap-bullet">Model risk management frameworks</div><div class="cap-bullet">AI policy and acceptable use standards</div><div class="cap-bullet">Bias detection and fairness monitoring</div><div class="cap-bullet">Regulatory compliance and audit readiness</div></div></div>
+          <div class="cap-item"><h3>Operating Model Design</h3><p>The organizational design that makes AI sustainable — defining roles, responsibilities, and workflows for the AI-augmented enterprise.</p><div class="cap-bullets"><div class="cap-bullet">AI-augmented workflow design</div><div class="cap-bullet">Role and skill gap & growth analysis</div><div class="cap-bullet">Human-AI collaboration frameworks</div><div class="cap-bullet">AI Maturity evolution</div></div></div>
+          <div class="cap-item"><h3>ROI/Impact Measurement</h3><p>A measurement framework that connects AI system performance to business outcomes — visible, attributable, and defensible.</p><div class="cap-bullets"><div class="cap-bullet">Baseline measurement and control groups</div><div class="cap-bullet">Control plane and measurement framework design</div><div class="cap-bullet">Continuous outcome tracking</div><div class="cap-bullet">Executive reporting and board communication</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="cta-banner"><div class="container"><h2>The full stack. One partner.</h2><p>Altir brings together everything needed to build and operate production AI.</p><a class="btn btn-teal" onclick="navigate('engage')">Schedule a Blueprint Session →</a></div></div>
+  <footer><div class="container"><div class="footer-bottom"><span class="footer-copy">© 2025 Altir. All rights reserved.</span><span class="footer-mono">Blueprint → Design → Build → Operate</span></div></div></footer>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE: INDUSTRIES
+═══════════════════════════════════════════════════════ -->
+<div id="page-industries" class="page">
+  <section class="page-hero"><div class="container"><div class="tag">Industries</div><h1>Focused. Credible.<br>Selective.</h1><p class="lead">Altir works in industries where operational complexity is high, data is rich, and the economic impact of AI is measurable. We don't claim to work everywhere. We go deep where it matters.</p></div></section>
+  <section class="section"><div class="container"><div class="industry-list">
+    <div class="industry-item"><div><div class="industry-name">Supply Chain & Logistics</div><div class="industry-tags"><span class="industry-tag">Demand forecasting</span><span class="industry-tag">Route optimization</span><span class="industry-tag">Inventory AI</span></div></div><div><div class="industry-detail"><h4>Core Problem</h4><p>Demand volatility, supplier fragility, and rising last-mile costs are compressing margins and eroding service levels. Legacy planning systems can't keep pace.</p></div><div class="industry-detail" style="margin-top:16px;"><h4>AI Leverage Points</h4><p>Predictive demand modeling, autonomous replenishment, dynamic routing, and disruption detection — moving supply chain from reactive to anticipatory.</p></div></div><div class="industry-arrow">→</div></div>
+    <div class="industry-item"><div><div class="industry-name">Insurance & Financial Services</div><div class="industry-tags"><span class="industry-tag">Underwriting AI</span><span class="industry-tag">Claims automation</span><span class="industry-tag">Risk intelligence</span></div></div><div><div class="industry-detail"><h4>Core Problem</h4><p>Manual underwriting, fragmented claims processes, and rising fraud losses are creating cost pressure and competitive disadvantage against digital-native players.</p></div><div class="industry-detail" style="margin-top:16px;"><h4>AI Leverage Points</h4><p>AI-assisted underwriting, automated claims triage, fraud detection, and decision intelligence for portfolio risk management.</p></div></div><div class="industry-arrow">→</div></div>
+    <div class="industry-item"><div><div class="industry-name">Manufacturing & Industrial</div><div class="industry-tags"><span class="industry-tag">Predictive maintenance</span><span class="industry-tag">Quality AI</span><span class="industry-tag">Production optimization</span></div></div><div><div class="industry-detail"><h4>Core Problem</h4><p>Unplanned downtime, quality escapes, and labor shortages are constraining throughput. Most manufacturers have the data — they lack the systems to act on it.</p></div><div class="industry-detail" style="margin-top:16px;"><h4>AI Leverage Points</h4><p>Predictive maintenance systems, AI-powered quality inspection, production scheduling optimization, and autonomous anomaly detection on the plant floor.</p></div></div><div class="industry-arrow">→</div></div>
+    <div class="industry-item"><div><div class="industry-name">Energy</div><div class="industry-tags"><span class="industry-tag">Asset optimization</span><span class="industry-tag">Grid intelligence</span><span class="industry-tag">Emissions tracking</span></div></div><div><div class="industry-detail"><h4>Core Problem</h4><p>Energy companies are managing increasingly complex asset portfolios, volatile demand, and ESG pressures simultaneously — with systems built for a simpler era.</p></div><div class="industry-detail" style="margin-top:16px;"><h4>AI Leverage Points</h4><p>Asset performance management, generation forecasting, grid optimization, and emissions monitoring — turning data-rich infrastructure into a managed intelligence system.</p></div></div><div class="industry-arrow">→</div></div>
+    <div class="industry-item"><div><div class="industry-name">Healthcare & Wellness</div><div class="industry-tags"><span class="industry-tag">Clinical AI</span><span class="industry-tag">Operations automation</span><span class="industry-tag">Patient intelligence</span></div></div><div><div class="industry-detail"><h4>Core Problem</h4><p>Rising operational costs, administrative burden, and care variability are threatening margins while patient expectations continue to rise.</p></div><div class="industry-detail" style="margin-top:16px;"><h4>AI Leverage Points</h4><p>Clinical decision support, administrative automation, patient flow optimization, and population health intelligence — reducing cost and improving care simultaneously.</p></div></div><div class="industry-arrow">→</div></div>
+  </div></div></section>
+  <div class="cta-banner"><div class="container"><h2>Your industry. Your outcomes.</h2><p>Operator wisdom, domain depth and engineering rigor — together.</p><a class="btn btn-teal" onclick="navigate('engage')">Blueprint your opportunities →</a></div></div>
+  <footer><div class="container"><div class="footer-bottom"><span class="footer-copy">© 2025 Altir. All rights reserved.</span><span class="footer-mono">Blueprint → Design → Build → Operate</span></div></div></footer>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE: CASE STUDIES — Accent borders, metadata added
+═══════════════════════════════════════════════════════ -->
+<div id="page-case-studies" class="page">
+  <section class="page-hero"><div class="container"><div class="tag">Case Studies</div><h1>Value Proven<br>in Production</h1><p class="lead">Every engagement at Altir is measured against real business outcomes. Here's what production-grade AI looks like when it's built the right way.</p></div></section>
+  <section class="section"><div class="container"><div class="case-grid">
+    <div class="case-card">
+      <div class="case-industry">Supply Chain & Logistics</div>
+      <div class="case-meta">National distributor · 1,200+ locations · 14 months in production</div>
+      <h3>Autonomous Demand Forecasting for a National Distributor</h3>
+      <p>Replaced manual planning with an AI system that generates SKU-level forecasts, flags exceptions, and triggers replenishment — integrated directly into the ERP and still running 14 months later.</p>
+      <div class="case-metrics"><div><div class="case-metric-val">23<span>%</span></div><div class="case-metric-label">Inventory cost reduction</div></div><div><div class="case-metric-val">91<span>%</span></div><div class="case-metric-label">Forecast accuracy</div></div></div>
+    </div>
+    <div class="case-card">
+      <div class="case-industry">Insurance</div>
+      <div class="case-meta">Regional insurer · $1.2B premiums · 11 months in production</div>
+      <h3>Claims Triage Intelligence for a Regional Insurer</h3>
+      <p>Built an AI triage system classifying incoming claims by complexity, routing to the right handler, and flagging fraud signals — reducing handling time and leakage simultaneously.</p>
+      <div class="case-metrics"><div><div class="case-metric-val">34<span>%</span></div><div class="case-metric-label">Reduction in handling time</div></div><div><div class="case-metric-val">$4<span>M+</span></div><div class="case-metric-label">Annual leakage recovery</div></div></div>
+    </div>
+    <div class="case-card">
+      <div class="case-industry">Manufacturing</div>
+      <div class="case-meta">Industrial manufacturer · 8 facilities · 18 months in production</div>
+      <h3>Predictive Maintenance Platform for an Industrial Manufacturer</h3>
+      <p>Deployed a sensor-data-driven AI system predicting equipment failure 72 hours in advance, integrated with maintenance scheduling, adapting as failure patterns evolve.</p>
+      <div class="case-metrics"><div><div class="case-metric-val">61<span>%</span></div><div class="case-metric-label">Unplanned downtime reduction</div></div><div><div class="case-metric-val">$2.1<span>M</span></div><div class="case-metric-label">Annual maintenance savings</div></div></div>
+    </div>
+    <div class="case-card">
+      <div class="case-industry">Financial Services</div>
+      <div class="case-meta">Specialty lines insurer · $400M GWP · 9 months in production</div>
+      <h3>AI Underwriting Assistant for a Specialty Lines Insurer</h3>
+      <p>Designed and built an AI system analyzing submission data, retrieving comparable risk history, generating preliminary coverage recommendations, and summarizing key risk factors.</p>
+      <div class="case-metrics"><div><div class="case-metric-val">54<span>%</span></div><div class="case-metric-label">Reduction in time-per-submission</div></div><div><div class="case-metric-val">3<span>×</span></div><div class="case-metric-label">Submissions reviewed per day</div></div></div>
+    </div>
+  </div></div></section>
+  <div class="cta-banner"><div class="container"><h2>Ready to create balance sheet value?</h2><p>Every case study started with a Blueprint. Let's define yours.</p><a class="btn btn-teal" onclick="navigate('engage')">Extend Your Competitive Advantage →</a></div></div>
+  <footer><div class="container"><div class="footer-bottom"><span class="footer-copy">© 2025 Altir. All rights reserved.</span><span class="footer-mono">Blueprint → Design → Build → Operate</span></div></div></footer>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE: ABOUT
+═══════════════════════════════════════════════════════ -->
+<div id="page-about" class="page">
+  <section class="page-hero"><div class="container"><div class="tag">About Altir</div><h1>Built by People<br>Who Ship</h1><p class="lead">Altir was founded by operators, engineers, and product leaders who have built and scaled enterprise platforms. We believe AI should be engineered with the same discipline as any mission-critical system.</p></div></section>
+  <section class="section"><div class="container"><div class="tag">What We Believe</div><h2>The principles behind<br>everything we build.</h2>
+  <div class="belief-grid">
+    <div class="belief-item"><div class="belief-icon">◈</div><h3>AI without software discipline fails</h3><p>Great models inside poorly engineered systems produce unreliable, unscalable results. We bring software engineering rigor to every AI system we build.</p></div>
+    <div class="belief-item"><div class="belief-icon">⬡</div><h3>Pilots are liabilities if they can't scale</h3><p>A pilot that proves a concept but can't reach production is a sunk cost. We design for production from the first conversation.</p></div>
+    <div class="belief-item"><div class="belief-icon">◎</div><h3>Value is proven in production, not presentations</h3><p>We measure success by what changes in the business — not by what's shown in a demo. Every system we build is instrumented to prove its impact.</p></div>
+    <div class="belief-item"><div class="belief-icon">△</div><h3>Enterprises need systems, not more models</h3><p>The model is not the product. The system — integrated, governed, and operating at scale — is the product. We build the whole thing.</p></div>
+    <div class="belief-item"><div class="belief-icon">□</div><h3>If it doesn't move margin, it doesn't ship</h3><p>Every system Altir builds is tied to a financial outcome. Cost, revenue, or risk. We don't build AI for its own sake.</p></div>
+    <div class="belief-item"><div class="belief-icon">⊕</div><h3>AI is a balance sheet asset</h3><p>Built correctly, AI is not an expense — it's a durable competitive advantage that appreciates as it accumulates data, feedback, and operational history.</p></div>
+  </div></div></section>
+  <hr class="divider" />
+  <section class="section"><div class="container"><div class="tag">Our Model</div><h2>A foundry, not a firm.</h2>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-top: 40px; align-items: start;">
+    <div>
+      <p class="lead">Most AI engagements fail at the seam between strategy and engineering. Consultants hand off to implementers. Implementers hand off to operators. Each transition loses context, accountability, and momentum.</p>
+      <p style="margin-top: 20px;">Altir is built differently. We combine strategy, product, and engineering into a single delivery system that takes AI from concept to operational reality. No handoffs. No gaps.</p>
+      <p style="margin-top: 20px;">The Foundry Model is the expression of this belief: that AI systems require end-to-end ownership, and that the organizations who build them that way will outperform those who don't.</p>
+    </div>
+    <div>
+      <div style="display: flex; flex-direction: column; gap: 1px;">
+        <div style="background: var(--slate); padding: 24px; border-radius: 8px 8px 0 0; border: 1px solid var(--border);"><div style="font-family: var(--mono); font-size: 11px; color: var(--teal); letter-spacing: 0.12em; margin-bottom: 8px;">WHAT WE ARE</div><p style="font-size: 15px; color: var(--white);">An AI & Software Foundry — a builder-led delivery organization with strategy, product, and engineering under one roof.</p></div>
+        <div style="background: var(--slate); padding: 24px; border: 1px solid var(--border); border-top: none;"><div style="font-family: var(--mono); font-size: 11px; color: rgba(255,80,80,0.7); letter-spacing: 0.12em; margin-bottom: 8px;">WHAT WE ARE NOT</div><p style="font-size: 15px; color: var(--mid);">A consulting firm that recommends and steps back. A lab that runs experiments. A SaaS company that sells a platform. A staffing firm that provides resources.</p></div>
+        <div style="background: rgba(91,108,255,0.08); padding: 24px; border-radius: 0 0 8px 8px; border: 1px solid rgba(91,108,255,0.2); border-top: none;"><div style="font-family: var(--mono); font-size: 11px; color: var(--indigo); letter-spacing: 0.12em; margin-bottom: 8px;">THE DIFFERENCE</div><p style="font-size: 15px; color: var(--white);">We take accountability for the outcome, not just the delivery.</p></div>
+      </div>
+    </div>
+  </div></div></section>
+  <div class="cta-banner"><div class="container"><h2>No demos. No theater.<br>Just systems that run.</h2><p>Let's talk about what you're trying to build.</p><a class="btn btn-teal" onclick="navigate('engage')">Start a Conversation →</a></div></div>
+  <footer><div class="container"><div class="footer-bottom"><span class="footer-copy">© 2025 Altir. All rights reserved.</span><span class="footer-mono">Blueprint → Design → Build → Operate</span></div></div></footer>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE: ENGAGE — Contextual CTA + trust note
+═══════════════════════════════════════════════════════ -->
+<div id="page-engage" class="page">
+  <section class="engage-hero"><div class="container"><div class="tag">Start a Foundry Engagement</div><h1>Get a Clear Path<br>to Production.</h1><p class="lead">Every engagement starts with a Blueprint. Four to six weeks. A precise assessment of where AI creates real economic value — before a dollar of engineering is committed.</p></div></section>
+  <section class="section-sm"><div class="container">
+    <div class="engage-grid">
+      <div class="engage-card"><div class="engage-step">1</div><h3>Tell us about your business</h3><p>Share your industry, the business function you're focused on, and what you're trying to achieve. No RFP required.</p></div>
+      <div class="engage-card"><div class="engage-step">2</div><h3>Schedule a Blueprint session</h3><p>We'll set up an initial conversation to understand your workflows, constraints, and economic goals — and determine whether a Blueprint engagement makes sense.</p></div>
+      <div class="engage-card"><div class="engage-step">3</div><h3>Get a clear path to production</h3><p>The Blueprint produces a sequenced build roadmap with investment requirements, expected outcomes, and a clear decision on what ships first.</p></div>
+    </div>
+    <div class="contact-form">
+      <h2 style="text-align: center; margin-bottom: 8px;">Let's start a conversation.</h2>
+      <p style="text-align: center; margin-bottom: 40px; font-size: 14px;">We respond within 2 business days. Every conversation starts with listening.</p>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">First Name</label><input type="text" class="form-input" placeholder="Jane" /></div>
+        <div class="form-group"><label class="form-label">Last Name</label><input type="text" class="form-input" placeholder="Smith" /></div>
+      </div>
+      <div class="form-group"><label class="form-label">Work Email</label><input type="email" class="form-input" placeholder="jane@company.com" /></div>
+      <div class="form-group"><label class="form-label">Company</label><input type="text" class="form-input" placeholder="Company name" /></div>
+      <div class="form-group"><label class="form-label">Industry</label>
+        <select class="form-select">
+          <option value="" disabled selected>Select your industry</option>
+          <option>Supply Chain & Logistics</option>
+          <option>Insurance & Financial Services</option>
+          <option>Manufacturing & Industrial</option>
+          <option>Energy</option>
+          <option>Healthcare & Wellness</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">What are you trying to build?</label><textarea class="form-textarea" placeholder="Tell us about the business challenge or AI initiative you're focused on..."></textarea></div>
+      <button class="btn btn-primary form-submit" onclick="handleSubmit()">Get a Clear Path to Production →</button>
+    </div>
+    <div class="engage-trust"><p>No sales pressure. No RFP required. A Blueprint conversation is a genuine assessment — we'll tell you if we're not the right fit.</p></div>
+  </div></section>
+  <footer><div class="container"><div class="footer-bottom"><span class="footer-copy">© 2025 Altir. All rights reserved.</span><span class="footer-mono">Blueprint → Design → Build → Operate</span></div></div></footer>
+</div>
+
+<script>
+  const pages = ['home','foundry','blueprint','capabilities','industries','case-studies','about','engage'];
+  function navigate(pageId) {
+    pages.forEach(p => { const el = document.getElementById('page-'+p); if(el) el.classList.remove('active'); });
+    const target = document.getElementById('page-'+pageId);
+    if(target) { target.classList.add('active'); window.scrollTo({top:0,behavior:'smooth'}); }
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  }
+  function switchCap(tab, id) {
+    document.querySelectorAll('.cap-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.cap-content').forEach(c => c.classList.remove('active'));
+    tab.classList.add('active');
+    const content = document.getElementById('cap-'+id);
+    if(content) content.classList.add('active');
+  }
+  function handleSubmit() {
+    const btn = document.querySelector('.form-submit');
+    btn.textContent = '✓ Message received — we\'ll be in touch within 2 business days.';
+    btn.style.background = 'var(--teal)'; btn.style.color = 'var(--carbon)'; btn.disabled = true;
+  }
+</script>
+</body>
+</html>
